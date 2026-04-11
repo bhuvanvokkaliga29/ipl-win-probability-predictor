@@ -1,62 +1,60 @@
-# 🏏 IPL Win Probability Predictor
+# IPL Chase Lab
 
-A **Live Win Probability Prediction App** for IPL matches using real historical data and Machine Learning.
+Vercel-ready IPL win prediction app with:
 
-This project predicts the _win probability_ of the team batting second based on current match state (score, overs, wickets, etc.).  
-It also includes a **beautiful interactive dashboard** built with Streamlit.
+- a static web frontend
+- a Python prediction API
+- cleaned city naming such as `Bangalore -> Bengaluru`
+- a curated modern IPL venue directory including places like `Guwahati`, `Lucknow`, and `New Chandigarh`
 
----
+## Stack
 
-## 🚀 Live Demo
+- Frontend: `index.html`, `styles.css`, `script.js`
+- API: `api/predict.py`
+- Model training: `train_model.py`
+- Shared feature engineering: `ipl_predictor.py`
 
-👉 **Live App:** https://share.streamlit.io/bhuvanvokkaliga29/ipl-win-probability-predictor/main/app.py
+## Data Notes
 
-_(Paste your actual deployed URL here once deployed.)_
+- The prediction model is trained from the local ball-by-ball dataset in this repo, which covers `IPL 2008` through `IPL 2019`.
+- The frontend also includes a cleaned venue guide with newer IPL locations so the app feels current even when the local historical CSV is older.
+- `Bangalore` and `Bengaluru` are normalized into one city.
+- `Mohali` is normalized under `Chandigarh` for the historical city list.
 
----
-
-## 🧠 Model & Features
-
-✔ Trained on IPL ball-by-ball dataset  
-✔ 86%+ accuracy  
-✔ Real-time win prediction  
-✔ Modern UI with charts and gauge visuals  
-✔ Match stats cards  
-✔ Host city and team selectors  
-✔ Score progression & win trend graphs
-
----
-
-## 🗂 Project Structure
-
-ipl-win-probability-predictor/
-│
-├── app.py # Streamlit Web App
-├── pipe.pkl # Trained Model
-├── matches.csv # IPL match data
-├── deliveries.csv # Ball-by-ball data
-├── requirements.txt # Dependencies
-└── model_training.ipynb # Notebook for training
-
----
-
-## 🛠 How to Run Locally
-
-1. **Clone the repository**
+## Local Run
 
 ```bash
-git clone https://github.com/bhuvanvokkaliga29/ipl-win-probability-predictor.git
-cd ipl-win-probability-predictor
-
-1)Create & activate virtual environment (optional)
-
-python -m venv venv
-venv\Scripts\activate     # Windows
-source venv/bin/activate  # Mac/Linux
-
-2)Install dependencies
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
+python train_model.py
+python build_web_data.py
+python -m http.server 3000
+```
 
-3)Run the Streamlit app
-streamlit run app.py
+Then open `http://localhost:3000`.
+
+## Vercel Deploy
+
+1. Push this repo to GitHub.
+2. Import the repo into Vercel.
+3. Vercel will serve the static frontend from the repo root.
+4. The Python function at `api/predict.py` handles live predictions.
+
+No Streamlit setup is required anymore.
+
+## Important Files
+
+- `index.html`: main Vercel frontend
+- `script.js`: client-side app logic
+- `styles.css`: colorful website UI
+- `api/predict.py`: serverless prediction API for Vercel
+- `site_data.json`: frontend data bundle for teams, cities, batters, and venues
+- `pipe.pkl`: trained prediction model used by the API
+
+## Refreshing The Data Bundle
+
+```bash
+python train_model.py
+python build_web_data.py
 ```

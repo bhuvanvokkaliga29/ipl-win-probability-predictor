@@ -1,3 +1,4 @@
-pipe.pkl
+artifacts/
 .ipynb_checkpoints/
 __pycache__/
+.venv/

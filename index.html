@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Chase Lab</title>
+    <meta
+      name="description"
+      content="A Vercel-ready IPL chase predictor with cleaner stadium data, pressure insights, and a colorful match dashboard."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="control-panel">
+        <div class="brand-card">
+          <p class="eyebrow">Vercel Edition</p>
+          <h1>IPL Chase Lab</h1>
+          <p class="muted">
+            Live win prediction, cleaner venue names, and a fan-friendly match story.
+          </p>
+        </div>
+
+        <form id="predict-form" class="form-card">
+          <label>
+            City
+            <select id="city" name="city"></select>
+          </label>
+          <label>
+            Team batting now
+            <select id="battingTeam" name="battingTeam"></select>
+          </label>
+          <label>
+            Team bowling now
+            <select id="bowlingTeam" name="bowlingTeam"></select>
+          </label>
+          <label>
+            Target to chase
+            <input id="target" name="target" type="number" min="1" max="300" value="180" />
+          </label>
+          <label>
+            Current score
+            <input id="score" name="score" type="number" min="0" max="300" value="92" />
+          </label>
+          <div class="field-row">
+            <label>
+              Overs completed
+              <input id="oversCompleted" name="oversCompleted" type="number" min="0" max="19" value="10" />
+            </label>
+            <label>
+              Balls in over
+              <input id="ballsInOver" name="ballsInOver" type="number" min="0" max="5" value="2" />
+            </label>
+          </div>
+          <label>
+            Wickets lost
+            <input id="wicketsFallen" name="wicketsFallen" type="number" min="0" max="9" value="3" />
+          </label>
+          <button type="submit" id="predict-button">Predict Match</button>
+          <p class="small-note">Bangalore and Bengaluru are merged correctly into one city in this version.</p>
+          <p id="form-error" class="error-text"></p>
+        </form>
+      </aside>
+
+      <main class="content-panel">
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Smart IPL Dashboard</p>
+            <h2 id="hero-matchup">Mumbai Indians vs Chennai Super Kings</h2>
+            <p id="hero-story" class="hero-text">
+              Pick a live chase state to see the winning edge, pressure level, and likely finish.
+            </p>
+          </div>
+          <div class="hero-badges">
+            <div class="badge-card">
+              <span>Favorite</span>
+              <strong id="favorite-team">Waiting</strong>
+            </div>
+            <div class="badge-card">
+              <span>Historical model window</span>
+              <strong id="historical-window">IPL 2008 to IPL 2019</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card spotlight">
+            <p>Chasing team win chance</p>
+            <h3 id="win-pct">--%</h3>
+            <div class="meter"><div id="win-meter"></div></div>
+          </article>
+          <article class="stat-card">
+            <p>Runs left</p>
+            <h3 id="runs-left">--</h3>
+          </article>
+          <article class="stat-card">
+            <p>Required rate</p>
+            <h3 id="rrr">--</h3>
+          </article>
+          <article class="stat-card">
+            <p>Resources left</p>
+            <h3 id="resources">--</h3>
+          </article>
+        </section>
+
+        <section class="insight-grid">
+          <article class="panel-card">
+            <div class="panel-heading">
+              <h3>Match Story</h3>
+              <span id="story-chip" class="chip">Live</span>
+            </div>
+            <h4 id="story-headline">Prediction will appear here.</h4>
+            <p id="story-detail" class="muted"></p>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <span>Current run rate</span>
+                <strong id="crr">--</strong>
+              </div>
+              <div class="mini-card">
+                <span>Pressure</span>
+                <strong id="pressure">--</strong>
+              </div>
+              <div class="mini-card">
+                <span>Projected finish</span>
+                <strong id="projected-score">--</strong>
+              </div>
+              <div class="mini-card">
+                <span>Last 5 overs need</span>
+                <strong id="last-five-need">--</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-heading">
+              <h3>Win Curve</h3>
+              <span class="chip accent">Remaining overs</span>
+            </div>
+            <svg id="projection-chart" viewBox="0 0 520 240" preserveAspectRatio="none"></svg>
+            <div class="chart-legend">
+              <span>Current over to 20 overs</span>
+              <strong id="balls-per-boundary">--</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="two-col-grid">
+          <article class="panel-card">
+            <div class="panel-heading">
+              <h3>Venue Directory</h3>
+              <span class="chip accent">Cleaned cities</span>
+            </div>
+            <div id="venue-directory" class="venue-list"></div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-heading">
+              <h3>Team Venue Profiles</h3>
+              <span class="chip">Home vs away</span>
+            </div>
+            <div id="team-profiles" class="team-profile-grid"></div>
+          </article>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-heading">
+            <h3>Top Batters Snapshot</h3>
+            <span class="chip accent">Extra project depth</span>
+          </div>
+          <div id="batters-table" class="table-shell"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

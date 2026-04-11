@@ -1,0 +1,417 @@
+{
+  "appName": "IPL Chase Lab",
+  "tagline": "A Vercel-ready IPL win predictor with cleaner venue data and a fan-friendly match experience.",
+  "teams": [
+    "Chennai Super Kings",
+    "Delhi Capitals",
+    "Gujarat Titans",
+    "Kolkata Knight Riders",
+    "Lucknow Super Giants",
+    "Mumbai Indians",
+    "Punjab Kings",
+    "Rajasthan Royals",
+    "Royal Challengers Bengaluru",
+    "Sunrisers Hyderabad"
+  ],
+  "cities": [
+    "Abu Dhabi",
+    "Ahmedabad",
+    "Bengaluru",
+    "Bloemfontein",
+    "Cape Town",
+    "Centurion",
+    "Chandigarh",
+    "Chennai",
+    "Cuttack",
+    "Delhi",
+    "Dharamsala",
+    "Dubai",
+    "Durban",
+    "East London",
+    "Guwahati",
+    "Hyderabad",
+    "Indore",
+    "Jaipur",
+    "Johannesburg",
+    "Kanpur",
+    "Kimberley",
+    "Kochi",
+    "Kolkata",
+    "Lucknow",
+    "Mumbai",
+    "Nagpur",
+    "New Chandigarh",
+    "Port Elizabeth",
+    "Pune",
+    "Raipur",
+    "Rajkot",
+    "Ranchi",
+    "Sharjah",
+    "Visakhapatnam"
+  ],
+  "topBatters": [
+    {
+      "name": "V Kohli",
+      "runs": 5426,
+      "average": 35.69736842105263,
+      "strikeRate": 131.98735100948676
+    },
+    {
+      "name": "SK Raina",
+      "runs": 5386,
+      "average": 33.6625,
+      "strikeRate": 137.53830439223697
+    },
+    {
+      "name": "RG Sharma",
+      "runs": 4902,
+      "average": 30.4472049689441,
+      "strikeRate": 130.99946552645645
+    },
+    {
+      "name": "DA Warner",
+      "runs": 4717,
+      "average": 41.37719298245614,
+      "strikeRate": 143.28675577156744
+    },
+    {
+      "name": "S Dhawan",
+      "runs": 4601,
+      "average": 33.583941605839414,
+      "strikeRate": 125.53888130968622
+    },
+    {
+      "name": "CH Gayle",
+      "runs": 4525,
+      "average": 41.13636363636363,
+      "strikeRate": 152.2543741588156
+    },
+    {
+      "name": "MS Dhoni",
+      "runs": 4450,
+      "average": 37.71186440677966,
+      "strikeRate": 138.80224578914536
+    },
+    {
+      "name": "RV Uthappa",
+      "runs": 4420,
+      "average": 28.33333333333333,
+      "strikeRate": 130.73055309080155
+    },
+    {
+      "name": "AB de Villiers",
+      "runs": 4414,
+      "average": 42.44230769230769,
+      "strikeRate": 152.10199862164023
+    },
+    {
+      "name": "G Gambhir",
+      "runs": 4219,
+      "average": 31.48507462686567,
+      "strikeRate": 124.08823529411764
+    },
+    {
+      "name": "AM Rahane",
+      "runs": 3834,
+      "average": 32.76923076923077,
+      "strikeRate": 122.37472071496968
+    },
+    {
+      "name": "KD Karthik",
+      "runs": 3669,
+      "average": 26.58695652173913,
+      "strikeRate": 130.43014575186632
+    },
+    {
+      "name": "SR Watson",
+      "runs": 3590,
+      "average": 31.217391304347824,
+      "strikeRate": 139.90646921278253
+    },
+    {
+      "name": "AT Rayudu",
+      "runs": 3313,
+      "average": 29.06140350877193,
+      "strikeRate": 126.64373088685016
+    },
+    {
+      "name": "YK Pathan",
+      "runs": 3222,
+      "average": 29.29090909090909,
+      "strikeRate": 143.83928571428572
+    },
+    {
+      "name": "BB McCullum",
+      "runs": 2886,
+      "average": 27.22641509433962,
+      "strikeRate": 132.08237986270024
+    },
+    {
+      "name": "PA Patel",
+      "runs": 2864,
+      "average": 22.551181102362204,
+      "strikeRate": 121.7687074829932
+    },
+    {
+      "name": "MK Pandey",
+      "runs": 2855,
+      "average": 30.05263157894737,
+      "strikeRate": 121.3860544217687
+    },
+    {
+      "name": "KA Pollard",
+      "runs": 2772,
+      "average": 27.176470588235293,
+      "strikeRate": 147.52527940393827
+    },
+    {
+      "name": "Yuvraj Singh",
+      "runs": 2755,
+      "average": 25.275229357798164,
+      "strikeRate": 129.8915605846299
+    }
+  ],
+  "teamProfiles": [
+    {
+      "team": "Chennai Super Kings",
+      "home_wins": 51,
+      "away_wins": 49,
+      "home_matches": 89,
+      "away_matches": 75,
+      "home_win_percentage": 57.30337078651685,
+      "away_win_percentage": 65.33333333333333
+    },
+    {
+      "team": "Deccan Chargers",
+      "home_wins": 18,
+      "away_wins": 11,
+      "home_matches": 43,
+      "away_matches": 32,
+      "home_win_percentage": 41.86046511627907,
+      "away_win_percentage": 34.375
+    },
+    {
+      "team": "Delhi Capitals",
+      "home_wins": 3,
+      "away_wins": 7,
+      "home_matches": 6,
+      "away_matches": 10,
+      "home_win_percentage": 50.0,
+      "away_win_percentage": 70.0
+    },
+    {
+      "team": "Delhi Daredevils",
+      "home_wins": 25,
+      "away_wins": 42,
+      "home_matches": 72,
+      "away_matches": 89,
+      "home_win_percentage": 34.72222222222222,
+      "away_win_percentage": 47.19101123595505
+    },
+    {
+      "team": "Gujarat Lions",
+      "home_wins": 1,
+      "away_wins": 12,
+      "home_matches": 14,
+      "away_matches": 16,
+      "home_win_percentage": 7.142857142857142,
+      "away_win_percentage": 75.0
+    },
+    {
+      "team": "Kings XI Punjab",
+      "home_wins": 38,
+      "away_wins": 44,
+      "home_matches": 91,
+      "away_matches": 85,
+      "home_win_percentage": 41.75824175824176,
+      "away_win_percentage": 51.76470588235295
+    },
+    {
+      "team": "Kochi Tuskers Kerala",
+      "home_wins": 2,
+      "away_wins": 4,
+      "home_matches": 7,
+      "away_matches": 7,
+      "home_win_percentage": 28.57142857142857,
+      "away_win_percentage": 57.14285714285714
+    },
+    {
+      "team": "Kolkata Knight Riders",
+      "home_wins": 34,
+      "away_wins": 58,
+      "home_matches": 83,
+      "away_matches": 95,
+      "home_win_percentage": 40.963855421686745,
+      "away_win_percentage": 61.05263157894737
+    },
+    {
+      "team": "Mumbai Indians",
+      "home_wins": 58,
+      "away_wins": 51,
+      "home_matches": 101,
+      "away_matches": 86,
+      "home_win_percentage": 57.42574257425742,
+      "away_win_percentage": 59.30232558139535
+    },
+    {
+      "team": "Pune Warriors",
+      "home_wins": 6,
+      "away_wins": 6,
+      "home_matches": 20,
+      "away_matches": 26,
+      "home_win_percentage": 30.0,
+      "away_win_percentage": 23.07692307692308
+    },
+    {
+      "team": "Rajasthan Royals",
+      "home_wins": 29,
+      "away_wins": 46,
+      "home_matches": 67,
+      "away_matches": 80,
+      "home_win_percentage": 43.28358208955223,
+      "away_win_percentage": 57.49999999999999
+    },
+    {
+      "team": "Rising Pune Supergiant",
+      "home_wins": 5,
+      "away_wins": 5,
+      "home_matches": 8,
+      "away_matches": 8,
+      "home_win_percentage": 62.5,
+      "away_win_percentage": 62.5
+    },
+    {
+      "team": "Royal Challengers Bengaluru",
+      "home_wins": 35,
+      "away_wins": 49,
+      "home_matches": 85,
+      "away_matches": 95,
+      "home_win_percentage": 41.17647058823529,
+      "away_win_percentage": 51.578947368421055
+    },
+    {
+      "team": "Sunrisers Hyderabad",
+      "home_wins": 30,
+      "away_wins": 28,
+      "home_matches": 63,
+      "away_matches": 45,
+      "home_win_percentage": 47.61904761904761,
+      "away_win_percentage": 62.22222222222222
+    }
+  ],
+  "venueDirectory": [
+    {
+      "city": "Ahmedabad",
+      "stadium": "Narendra Modi Stadium",
+      "tag": "Modern IPL venue",
+      "detail": "One of the biggest cricket stadiums in the world and home venue for Gujarat Titans."
+    },
+    {
+      "city": "Bengaluru",
+      "stadium": "M. Chinnaswamy Stadium",
+      "tag": "City normalized",
+      "detail": "Bangalore and Bengaluru are treated as the same city in the app."
+    },
+    {
+      "city": "Chandigarh",
+      "stadium": "Punjab Cricket Association Stadium, Mohali",
+      "tag": "Historical IPL venue",
+      "detail": "Older IPL records often use Mohali, which is normalized under Chandigarh in the app."
+    },
+    {
+      "city": "Chennai",
+      "stadium": "M. A. Chidambaram Stadium",
+      "tag": "Classic IPL venue",
+      "detail": "Chepauk remains one of the strongest home-advantage venues in IPL history."
+    },
+    {
+      "city": "Delhi",
+      "stadium": "Arun Jaitley Stadium",
+      "tag": "Renamed venue",
+      "detail": "Older data may show Feroz Shah Kotla, but the current venue name is Arun Jaitley Stadium."
+    },
+    {
+      "city": "Dharamsala",
+      "stadium": "Himachal Pradesh Cricket Association Stadium",
+      "tag": "Scenic venue",
+      "detail": "Used by Punjab Kings for selected home matches."
+    },
+    {
+      "city": "Guwahati",
+      "stadium": "Barsapara Cricket Stadium",
+      "tag": "Recent IPL venue",
+      "detail": "Used in recent seasons as an additional Rajasthan Royals home venue."
+    },
+    {
+      "city": "Hyderabad",
+      "stadium": "Rajiv Gandhi International Stadium",
+      "tag": "Primary home ground",
+      "detail": "Regular home venue for Sunrisers Hyderabad."
+    },
+    {
+      "city": "Jaipur",
+      "stadium": "Sawai Mansingh Stadium",
+      "tag": "Classic IPL venue",
+      "detail": "Traditional home venue for Rajasthan Royals."
+    },
+    {
+      "city": "Kolkata",
+      "stadium": "Eden Gardens",
+      "tag": "Iconic venue",
+      "detail": "Historic home ground for Kolkata Knight Riders."
+    },
+    {
+      "city": "Lucknow",
+      "stadium": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium",
+      "tag": "Recent IPL venue",
+      "detail": "Home venue for Lucknow Super Giants in the newer IPL era."
+    },
+    {
+      "city": "Mumbai",
+      "stadium": "Wankhede Stadium",
+      "tag": "Classic IPL venue",
+      "detail": "Known for high-scoring chases and dew-assisted finishes."
+    },
+    {
+      "city": "New Chandigarh",
+      "stadium": "Maharaja Yadavindra Singh International Cricket Stadium",
+      "tag": "Recent IPL venue",
+      "detail": "Modern Punjab Kings venue in Mullanpur near Chandigarh."
+    },
+    {
+      "city": "Pune",
+      "stadium": "Maharashtra Cricket Association Stadium",
+      "tag": "Historic IPL venue",
+      "detail": "Featured in previous IPL seasons and neutral-phase schedules."
+    },
+    {
+      "city": "Sharjah",
+      "stadium": "Sharjah Cricket Stadium",
+      "tag": "UAE venue",
+      "detail": "Used in the UAE phase of the IPL."
+    },
+    {
+      "city": "Abu Dhabi",
+      "stadium": "Sheikh Zayed Stadium",
+      "tag": "UAE venue",
+      "detail": "Part of the IPL's UAE venue rotation."
+    },
+    {
+      "city": "Dubai",
+      "stadium": "Dubai International Cricket Stadium",
+      "tag": "UAE venue",
+      "detail": "Another major IPL venue used during UAE-hosted phases."
+    },
+    {
+      "city": "Visakhapatnam",
+      "stadium": "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium",
+      "tag": "Alternate home venue",
+      "detail": "Used for selected Delhi Capitals matches in recent seasons."
+    }
+  ],
+  "historicalWindow": {
+    "from": "IPL 2008",
+    "to": "IPL 2019",
+    "note": "Model training uses the local ball-by-ball dataset in this repo. Recent venue coverage is added separately for the frontend."
+  }
+}
