@@ -145,8 +145,8 @@ def main() -> None:
         .to_dict(orient="records")
     )
 
-    recent_cities = sorted({normalize_city_name(item["city"]) for item in VENUE_DIRECTORY})
-    city_options = sorted(city for city in set(cities).union(recent_cities) if city != "Unknown")
+    # Use only IPL 2026 venues from VENUE_DIRECTORY
+    city_options = sorted({normalize_city_name(item["city"]) for item in VENUE_DIRECTORY})
     team_options = CURRENT_TEAMS
 
     payload = {
