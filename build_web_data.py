@@ -23,6 +23,40 @@ CURRENT_TEAMS = [
     "Sunrisers Hyderabad",
 ]
 
+TEAM_HOME_CITIES = {
+    "Chennai Super Kings": ["Chennai"],
+    "Delhi Capitals": ["Delhi", "Visakhapatnam"],
+    "Gujarat Titans": ["Ahmedabad"],
+    "Kolkata Knight Riders": ["Kolkata"],
+    "Lucknow Super Giants": ["Lucknow"],
+    "Mumbai Indians": ["Mumbai"],
+    "Punjab Kings": ["Chandigarh", "New Chandigarh", "Dharamsala"],
+    "Rajasthan Royals": ["Jaipur", "Guwahati"],
+    "Royal Challengers Bengaluru": ["Bengaluru"],
+    "Sunrisers Hyderabad": ["Hyderabad"],
+}
+
+PAR_SCORES = {
+    "Ahmedabad": 188,
+    "Bengaluru": 196,
+    "Chandigarh": 182,
+    "Chennai": 171,
+    "Delhi": 184,
+    "Dharamsala": 186,
+    "Guwahati": 190,
+    "Hyderabad": 181,
+    "Jaipur": 179,
+    "Kolkata": 186,
+    "Lucknow": 174,
+    "Mumbai": 192,
+    "New Chandigarh": 183,
+    "Pune": 178,
+    "Sharjah": 176,
+    "Abu Dhabi": 172,
+    "Dubai": 177,
+    "Visakhapatnam": 180,
+}
+
 VENUE_DIRECTORY = [
     {
         "city": "Ahmedabad",
@@ -166,13 +200,15 @@ def main() -> None:
     team_options = CURRENT_TEAMS
 
     payload = {
-        "appName": "IPL Chase Lab",
-        "tagline": "A Vercel-ready IPL win predictor with cleaner venue data and a fan-friendly match experience.",
+        "appName": "IPL Red Zone Predictor",
+        "tagline": "A red-and-black IPL chase dashboard with stadium intel, team matchup context, and live pressure visuals.",
         "teams": team_options,
         "cities": city_options,
         "topBatters": player_stats,
         "teamProfiles": team_profiles,
         "venueDirectory": VENUE_DIRECTORY,
+        "teamHomeCities": TEAM_HOME_CITIES,
+        "parScores": PAR_SCORES,
         "historicalWindow": {
             "from": "IPL 2008",
             "to": "IPL 2019",

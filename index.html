@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IPL Chase Lab</title>
+    <title>IPL Red Zone Predictor</title>
     <meta
       name="description"
-      content="A Vercel-ready IPL chase predictor with cleaner stadium data, pressure insights, and a polished match dashboard."
+      content="A red-and-black IPL chase predictor with stadium intel, matchup context, and interactive pressure visuals."
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -14,10 +14,10 @@
     <div class="page-shell">
       <header class="hero-card">
         <div class="hero-copy">
-          <p class="eyebrow">IPL Match Intelligence</p>
+          <p class="eyebrow">Red Zone Match Engine</p>
           <h1 id="hero-matchup">Build a live chase scenario</h1>
           <p id="hero-story" class="hero-text">
-            Start with the match controls below. Nothing is prefilled into the prediction engine until you ask for it.
+            Start with the stadium, batting side, bowling side, and chase details below to generate a sharper live match view.
           </p>
         </div>
         <div class="hero-badges">
@@ -26,8 +26,8 @@
             <strong id="favorite-team">Waiting for input</strong>
           </div>
           <div class="badge-card">
-            <span>Historical model window</span>
-            <strong id="historical-window">IPL 2008 to IPL 2019</strong>
+            <span>Prediction lens</span>
+            <strong id="prediction-lens">Stadium, teams, chase pressure</strong>
           </div>
         </div>
       </header>
@@ -35,11 +35,11 @@
       <section class="control-card">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Match Setup</p>
-            <h2>Enter the live chase state</h2>
+            <p class="eyebrow">Prediction Cockpit</p>
+            <h2>Target prediction based on stadium and both teams</h2>
           </div>
           <p class="section-copy">
-            Cleaner team and city pickers, no white browser dropdowns, and a form designed more like a sports product than a demo tool.
+            Set the stadium, batting team, bowling team, target, score, and chase pressure details. The app uses those inputs to build the match prediction and supporting insights.
           </p>
         </div>
 
@@ -110,6 +110,49 @@
         </form>
       </section>
 
+      <section class="insight-grid">
+        <article class="panel-card tactical-card">
+          <div class="panel-heading">
+            <h3>Stadium Intel</h3>
+            <span id="venue-chip" class="chip accent">Venue ready</span>
+          </div>
+          <h4 id="venue-name">Pick a stadium city to unlock venue context.</h4>
+          <p id="venue-detail" class="muted">
+            Venue trends, home comfort, and chase notes will appear here as soon as you choose the city and teams.
+          </p>
+          <div class="mini-grid tactical-grid">
+            <div class="mini-card">
+              <span>Batting side mode</span>
+              <strong id="batting-context">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Bowling side mode</span>
+              <strong id="bowling-context">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Venue pressure note</span>
+              <strong id="venue-pressure">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Suggested par chase</span>
+              <strong id="par-score">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-heading">
+            <h3>Interactive Pressure Graph</h3>
+            <span class="chip">Live scenario</span>
+          </div>
+          <svg id="pressure-graph" viewBox="0 0 520 240" preserveAspectRatio="none"></svg>
+          <div class="chart-legend">
+            <span>Chasing pulse across the innings</span>
+            <strong id="pressure-summary">Pressure balance: --</strong>
+          </div>
+        </article>
+      </section>
+
       <section class="stats-grid">
         <article class="stat-card spotlight">
           <p>Chasing team win chance</p>
@@ -176,6 +219,24 @@
       <section class="two-col-grid">
         <article class="panel-card">
           <div class="panel-heading">
+            <h3>Chase Breakdown</h3>
+            <span class="chip accent">Overs phases</span>
+          </div>
+          <div id="phase-breakdown" class="phase-stack"></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-heading">
+            <h3>Big Matchup Meter</h3>
+            <span class="chip">Bat vs ball</span>
+          </div>
+          <div id="matchup-meter" class="matchup-meter"></div>
+        </article>
+      </section>
+
+      <section class="two-col-grid">
+        <article class="panel-card">
+          <div class="panel-heading">
             <h3>Venue Directory</h3>
             <span class="chip accent">Cleaned cities</span>
           </div>
@@ -189,6 +250,14 @@
           </div>
           <div id="team-profiles" class="team-profile-grid"></div>
         </article>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-heading">
+          <h3>Legacy IPL Batting Leaders</h3>
+          <span class="chip accent">Dataset era legends</span>
+        </div>
+        <div id="batters-board" class="batters-board"></div>
       </section>
     </div>
 
