@@ -18,8 +18,9 @@ CITY_NAME_MAP = {
     "Bangalore": "Bengaluru",
     "Bengaluru": "Bengaluru",
     "Bombay": "Mumbai",
-    "Mohali": "Chandigarh",
+    "Mohali": "New Chandigarh",
     "New Delhi": "Delhi",
+    "Dharamsala": "Dharamshala",
 }
 
 FEATURE_COLUMNS = [

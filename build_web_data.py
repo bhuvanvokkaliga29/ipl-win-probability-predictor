@@ -25,13 +25,13 @@ CURRENT_TEAMS = [
 
 TEAM_HOME_CITIES = {
     "Chennai Super Kings": ["Chennai"],
-    "Delhi Capitals": ["Delhi", "Visakhapatnam"],
+    "Delhi Capitals": ["Delhi"],
     "Gujarat Titans": ["Ahmedabad"],
     "Kolkata Knight Riders": ["Kolkata"],
     "Lucknow Super Giants": ["Lucknow"],
     "Mumbai Indians": ["Mumbai"],
-    "Punjab Kings": ["Chandigarh", "New Chandigarh", "Dharamsala"],
-    "Rajasthan Royals": ["Jaipur", "Guwahati"],
+    "Punjab Kings": ["New Chandigarh", "Dharamshala"],
+    "Rajasthan Royals": ["Jaipur", "Raipur"],
     "Royal Challengers Bengaluru": ["Bengaluru"],
     "Sunrisers Hyderabad": ["Hyderabad"],
 }
@@ -39,10 +39,9 @@ TEAM_HOME_CITIES = {
 PAR_SCORES = {
     "Ahmedabad": 188,
     "Bengaluru": 196,
-    "Chandigarh": 182,
     "Chennai": 171,
     "Delhi": 184,
-    "Dharamsala": 186,
+    "Dharamshala": 186,
     "Guwahati": 190,
     "Hyderabad": 181,
     "Jaipur": 179,
@@ -50,11 +49,7 @@ PAR_SCORES = {
     "Lucknow": 174,
     "Mumbai": 192,
     "New Chandigarh": 183,
-    "Pune": 178,
-    "Sharjah": 176,
-    "Abu Dhabi": 172,
-    "Dubai": 177,
-    "Visakhapatnam": 180,
+    "Raipur": 177,
 }
 
 VENUE_DIRECTORY = [
@@ -71,12 +66,6 @@ VENUE_DIRECTORY = [
         "detail": "Bangalore and Bengaluru are treated as the same city in the app.",
     },
     {
-        "city": "Chandigarh",
-        "stadium": "Punjab Cricket Association Stadium, Mohali",
-        "tag": "Historical IPL venue",
-        "detail": "Older IPL records often use Mohali, which is normalized under Chandigarh in the app.",
-    },
-    {
         "city": "Chennai",
         "stadium": "M. A. Chidambaram Stadium",
         "tag": "Classic IPL venue",
@@ -89,7 +78,7 @@ VENUE_DIRECTORY = [
         "detail": "Older data may show Feroz Shah Kotla, but the current venue name is Arun Jaitley Stadium.",
     },
     {
-        "city": "Dharamsala",
+        "city": "Dharamshala",
         "stadium": "Himachal Pradesh Cricket Association Stadium",
         "tag": "Scenic venue",
         "detail": "Used by Punjab Kings for selected home matches.",
@@ -98,7 +87,7 @@ VENUE_DIRECTORY = [
         "city": "Guwahati",
         "stadium": "Barsapara Cricket Stadium",
         "tag": "Recent IPL venue",
-        "detail": "Used in recent seasons as an additional Rajasthan Royals home venue.",
+        "detail": "Used in recent seasons as an additional venue in the east.",
     },
     {
         "city": "Hyderabad",
@@ -137,34 +126,10 @@ VENUE_DIRECTORY = [
         "detail": "Modern Punjab Kings venue in Mullanpur near Chandigarh.",
     },
     {
-        "city": "Pune",
-        "stadium": "Maharashtra Cricket Association Stadium",
-        "tag": "Historic IPL venue",
-        "detail": "Featured in previous IPL seasons and neutral-phase schedules.",
-    },
-    {
-        "city": "Sharjah",
-        "stadium": "Sharjah Cricket Stadium",
-        "tag": "UAE venue",
-        "detail": "Used in the UAE phase of the IPL.",
-    },
-    {
-        "city": "Abu Dhabi",
-        "stadium": "Sheikh Zayed Stadium",
-        "tag": "UAE venue",
-        "detail": "Part of the IPL's UAE venue rotation.",
-    },
-    {
-        "city": "Dubai",
-        "stadium": "Dubai International Cricket Stadium",
-        "tag": "UAE venue",
-        "detail": "Another major IPL venue used during UAE-hosted phases.",
-    },
-    {
-        "city": "Visakhapatnam",
-        "stadium": "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium",
-        "tag": "Alternate home venue",
-        "detail": "Used for selected Delhi Capitals matches in recent seasons.",
+        "city": "Raipur",
+        "stadium": "Shaheed Veer Narayan Singh International Stadium",
+        "tag": "IPL 2026 venue",
+        "detail": "New venue for IPL 2026 hosting Rajasthan Royals matches.",
     },
 ]
 
