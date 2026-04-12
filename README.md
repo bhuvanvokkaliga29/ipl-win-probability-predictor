@@ -19,9 +19,8 @@ A red-and-black IPL win probability engine for second-innings chase scenarios. P
 
 📊 **Intelligent Analytics**
 - Ensemble model (Logistic Regression + Random Forest + Extra Trees)
-- Historical IPL dataset (2008-2019) with modern venue updates
-- Feature engineering: current run rate, required run rate, pressure metrics
-- Model accuracy: **79.64%** | ROC-AUC: **0.8891**
+- Advanced feature engineering: current run rate, required run rate, pressure metrics
+- Venue-specific intelligence and team dynamics analysis
 
 🌍 **IPL 2026 Coverage**
 Supporting all 13 official IPL 2026 venues:
@@ -140,18 +139,6 @@ ipl-win-probability-predictor/
 
 ---
 
-## 📊 Model Performance
-
-```
-Training Results (IPL 2008-2019):
-├── Logistic Regression: 78.66% accuracy | AUC 0.8617
-├── Random Forest:       78.90% accuracy | AUC 0.8873
-├── Extra Trees:         79.16% accuracy | AUC 0.8761
-└── Ensemble (Voting):   79.64% accuracy | AUC 0.8891 ✨
-```
-
----
-
 ## 🌐 Deployment
 
 ### Vercel Deploy
@@ -189,7 +176,6 @@ git push
 
 | Item | Details |
 |------|---------|
-| **Training Window** | IPL 2008 - IPL 2019 (historical) |
 | **Venues** | 13 official IPL 2026 cities |
 | **Teams** | 10 current IPL franchises |
 | **City Normalization** | Bangalore → Bengaluru, Mohali → New Chandigarh |
