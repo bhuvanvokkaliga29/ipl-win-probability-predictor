@@ -16,6 +16,19 @@ const VENUE_IMAGES = {
   Hyderabad: "https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv%20Gandhi%20International%20Cricket%20Stadium.jpg",
 };
 
+const TEAM_CODES = {
+  "Chennai Super Kings": "CSK",
+  "Delhi Capitals": "DC",
+  "Gujarat Titans": "GT",
+  "Kolkata Knight Riders": "KKR",
+  "Lucknow Super Giants": "LSG",
+  "Mumbai Indians": "MI",
+  "Punjab Kings": "PBKS",
+  "Rajasthan Royals": "RR",
+  "Royal Challengers Bengaluru": "RCB",
+  "Sunrisers Hyderabad": "SRH",
+};
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -135,6 +148,10 @@ function getParScore(city) {
   return state.siteData?.parScores?.[city] || 180;
 }
 
+function getTeamCode(team, fallback) {
+  return TEAM_CODES[team] || fallback;
+}
+
 function setPosterImage(city) {
   const poster = $("poster-card");
   const image = VENUE_IMAGES[city] || VENUE_IMAGES.Mumbai;
@@ -145,6 +162,15 @@ function setPosterImage(city) {
       url("${image}") center/cover no-repeat
     `;
   }
+}
+
+function renderTeamMarks() {
+  const battingTeam = state.selected.battingTeam || "Batting team";
+  const bowlingTeam = state.selected.bowlingTeam || "Bowling team";
+  setText("batting-mark-code", getTeamCode(state.selected.battingTeam, "BAT"));
+  setText("bowling-mark-code", getTeamCode(state.selected.bowlingTeam, "BWL"));
+  setText("batting-mark-name", battingTeam);
+  setText("bowling-mark-name", bowlingTeam);
 }
 
 function renderPreMatchCards() {
@@ -166,6 +192,7 @@ function renderPreMatchCards() {
   setText("venue-pressure", getVenuePressureText(city, battingTeam, bowlingTeam));
   setText("par-score", city ? `${getParScore(city)} target zone` : "--");
   setText("hero-banner-title", city ? `${city} stadium read` : "Venue-first dashboard");
+  setText("stadium-tagline", city ? `${city} under lights` : "Match-night atmosphere");
   setText(
     "hero-banner-copy",
     city
@@ -179,6 +206,7 @@ function renderPreMatchCards() {
       : "Stadium-aware prediction design with stronger contrast, cleaner hierarchy, and a more premium match-day feel.",
   );
   setPosterImage(city);
+  renderTeamMarks();
 
   renderMatchupMeter();
 }
@@ -447,6 +475,7 @@ function renderPrediction(result) {
   setText("balls-per-boundary", `Boundary rhythm: ${result.ballsPerBoundary || 0} balls per four`);
   setText("story-chip", "Live");
   setText("poster-caption", `${result.favoriteTeam} look best placed in this ${state.selected.city} chase scenario.`);
+  setText("stadium-tagline", `${state.selected.city} match focus`);
   $("win-meter").style.width = `${result.chasingWinPct}%`;
   renderProjection(result.projection);
   renderPressureGraph(result);

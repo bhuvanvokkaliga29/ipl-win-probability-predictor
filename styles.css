@@ -75,10 +75,10 @@ body::before {
 .hero-card {
   position: relative;
   overflow: hidden;
-  padding: 32px;
+  padding: 30px;
   display: grid;
-  grid-template-columns: 1.6fr 0.9fr;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+  gap: 18px;
   color: var(--text);
   border: 1px solid var(--line-strong);
   background:
@@ -114,6 +114,11 @@ body::before {
   text-transform: uppercase;
 }
 
+.hero-copy {
+  display: grid;
+  align-content: start;
+}
+
 .hero-text,
 .section-copy,
 .muted,
@@ -122,38 +127,65 @@ body::before {
 }
 
 .hero-text {
-  max-width: 760px;
+  max-width: 700px;
   margin: 14px 0 0;
   font-size: 1rem;
   line-height: 1.7;
 }
 
-.hero-actions {
+.hero-marquee {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-top: 22px;
+  margin-top: 28px;
 }
 
-.hero-pill {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 10px 14px;
-  color: var(--text-soft);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.82rem;
-  font-weight: 700;
+.team-mark {
+  min-width: 180px;
+  border-radius: 22px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+}
+
+.team-mark-code {
+  display: inline-flex;
+  margin-bottom: 10px;
+  color: var(--accent-3);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+}
+
+.team-mark strong {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.versus-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d61028 0%, #640814 100%);
+  color: white;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
 .hero-visual {
   display: grid;
   gap: 14px;
+  align-content: start;
 }
 
 .poster-card {
-  min-height: 280px;
+  min-height: 300px;
   border-radius: 24px;
   padding: 18px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -198,7 +230,7 @@ body::before {
 .poster-body h2 {
   margin: 0;
   max-width: 12ch;
-  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-size: clamp(1.9rem, 2.6vw, 3.2rem);
   line-height: 0.94;
   text-transform: uppercase;
 }
@@ -298,6 +330,10 @@ body::before {
 
 .stats-grid {
   grid-template-columns: 1.35fr 1fr 1fr 1fr;
+}
+
+.stat-card.spotlight h3 {
+  max-width: 14ch;
 }
 
 .insight-grid,
@@ -697,6 +733,19 @@ body::before {
 
   .hero-card h1 {
     font-size: 2.3rem;
+  }
+
+  .hero-marquee {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team-mark {
+    min-width: 100%;
+  }
+
+  .versus-mark {
+    align-self: center;
   }
 
   .setup-actions {
