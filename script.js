@@ -7,6 +7,15 @@ const state = {
   },
 };
 
+const VENUE_IMAGES = {
+  Ahmedabad: "https://commons.wikimedia.org/wiki/Special:FilePath/Narendra%20Modi%20Stadium%20view.jpg",
+  Bengaluru: "https://commons.wikimedia.org/wiki/Special:FilePath/M.%20Chinnaswamy%20Stadium%20Bengaluru.jpg",
+  Chennai: "https://commons.wikimedia.org/wiki/Special:FilePath/MA%20Chidambaram%20Stadium%20panaroma.jpg",
+  Kolkata: "https://commons.wikimedia.org/wiki/Special:FilePath/Eden%20Gardens%20under%20floodlights.jpg",
+  Mumbai: "https://commons.wikimedia.org/wiki/Special:FilePath/Wankhede%20Stadium%20%2886312941%29.jpeg",
+  Hyderabad: "https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv%20Gandhi%20International%20Cricket%20Stadium.jpg",
+};
+
 function $(id) {
   return document.getElementById(id);
 }
@@ -126,6 +135,18 @@ function getParScore(city) {
   return state.siteData?.parScores?.[city] || 180;
 }
 
+function setPosterImage(city) {
+  const poster = $("poster-card");
+  const image = VENUE_IMAGES[city] || VENUE_IMAGES.Mumbai;
+  if (poster) {
+    poster.style.background = `
+      linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.7)),
+      linear-gradient(135deg, rgba(214, 16, 40, 0.16), transparent 36%),
+      url("${image}") center/cover no-repeat
+    `;
+  }
+}
+
 function renderPreMatchCards() {
   const city = state.selected.city;
   const battingTeam = state.selected.battingTeam;
@@ -144,6 +165,20 @@ function renderPreMatchCards() {
   setText("bowling-context", getTeamMode(bowlingTeam, city));
   setText("venue-pressure", getVenuePressureText(city, battingTeam, bowlingTeam));
   setText("par-score", city ? `${getParScore(city)} target zone` : "--");
+  setText("hero-banner-title", city ? `${city} stadium read` : "Venue-first dashboard");
+  setText(
+    "hero-banner-copy",
+    city
+      ? `This setup reacts to ${city}, the batting side, and the bowling side so the prediction feels match-specific instead of generic.`
+      : "Select a city to preview the stadium atmosphere, venue pressure, and team comfort notes.",
+  );
+  setText(
+    "poster-caption",
+    city
+      ? `${city} is now driving the hero atmosphere with venue-led context and a sharper match-day presentation.`
+      : "Stadium-aware prediction design with stronger contrast, cleaner hierarchy, and a more premium match-day feel.",
+  );
+  setPosterImage(city);
 
   renderMatchupMeter();
 }
@@ -151,7 +186,7 @@ function renderPreMatchCards() {
 function resetDashboard() {
   setText("favorite-team", "Waiting for input");
   setText("prediction-lens", "Stadium, teams, chase pressure");
-  setText("win-pct", "--%");
+  setText("win-pct", "Waiting");
   setText("runs-left", "--");
   setText("rrr", "--");
   setText("resources", "--");
@@ -200,25 +235,6 @@ function renderTeamProfiles(items) {
           <span>${item.team}</span>
           <strong>Home ${Number(item.home_win_percentage).toFixed(1)}% | Away ${Number(item.away_win_percentage).toFixed(1)}%</strong>
           <p>${item.home_matches} home matches, ${item.away_matches} away matches in the historical dataset.</p>
-        </article>
-      `,
-    )
-    .join("");
-}
-
-function renderBattersBoard(items) {
-  $("batters-board").innerHTML = items
-    .slice(0, 8)
-    .map(
-      (item, index) => `
-        <article class="board-card">
-          <span>#${index + 1} legacy batter</span>
-          <strong>${item.name}</strong>
-          <p>${Number(item.runs).toLocaleString()} runs in the training-era records.</p>
-          <div class="board-meta">
-            <div>Avg ${Number(item.average).toFixed(1)}</div>
-            <div>SR ${Number(item.strikeRate).toFixed(1)}</div>
-          </div>
         </article>
       `,
     )
@@ -416,7 +432,7 @@ function renderMatchupMeter(result = null) {
 function renderPrediction(result) {
   setText("favorite-team", result.favoriteTeam);
   setText("prediction-lens", `${state.selected.city} | ${state.selected.battingTeam} chase`);
-  setText("win-pct", `${result.chasingWinPct.toFixed(1)}%`);
+  setText("win-pct", result.favoriteTeam);
   setText("runs-left", String(result.runsLeft));
   setText("rrr", result.requiredRunRate.toFixed(2));
   setText("resources", `${result.resourceScore}/100`);
@@ -430,6 +446,7 @@ function renderPrediction(result) {
   setText("last-five-need", String(result.lastFiveOversNeed));
   setText("balls-per-boundary", `Boundary rhythm: ${result.ballsPerBoundary || 0} balls per four`);
   setText("story-chip", "Live");
+  setText("poster-caption", `${result.favoriteTeam} look best placed in this ${state.selected.city} chase scenario.`);
   $("win-meter").style.width = `${result.chasingWinPct}%`;
   renderProjection(result.projection);
   renderPressureGraph(result);
@@ -539,7 +556,6 @@ async function init() {
 
   renderVenueDirectory(state.siteData.venueDirectory);
   renderTeamProfiles(state.siteData.teamProfiles);
-  renderBattersBoard(state.siteData.topBatters);
   renderPickers();
   attachPickerEvents();
   resetDashboard();

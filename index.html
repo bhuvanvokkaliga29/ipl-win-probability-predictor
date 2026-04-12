@@ -19,15 +19,42 @@
           <p id="hero-story" class="hero-text">
             Start with the stadium, batting side, bowling side, and chase details below to generate a sharper live match view.
           </p>
-        </div>
-        <div class="hero-badges">
-          <div class="badge-card">
-            <span>Current favorite</span>
-            <strong id="favorite-team">Waiting for input</strong>
+          <div class="hero-actions">
+            <span class="hero-pill">Dark black</span>
+            <span class="hero-pill">Dark red</span>
+            <span class="hero-pill">White contrast</span>
           </div>
-          <div class="badge-card">
+        </div>
+        <div class="hero-visual">
+          <div class="poster-card" id="poster-card">
+            <div class="poster-topline">
+              <span class="poster-logo">RedZone</span>
+              <span class="poster-tag">IPL match prediction</span>
+            </div>
+            <div class="poster-body">
+              <p class="poster-kicker">Winning team</p>
+              <h2 id="favorite-team">Waiting for input</h2>
+              <p id="poster-caption" class="poster-caption">
+                Stadium-aware prediction design with stronger contrast, cleaner hierarchy, and a more premium match-day feel.
+              </p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge-card">
+              <span>Prediction lens</span>
+              <strong id="prediction-lens">Stadium, teams, chase pressure</strong>
+            </div>
+            <div class="badge-card">
+              <span>Style direction</span>
+              <strong>Dark black, red, white</strong>
+            </div>
+          </div>
+          <div class="badge-card banner-card">
             <span>Prediction lens</span>
-            <strong id="prediction-lens">Stadium, teams, chase pressure</strong>
+            <strong id="hero-banner-title">Venue-first dashboard</strong>
+            <p id="hero-banner-copy" class="banner-copy">
+              Select a city to preview the stadium atmosphere, venue pressure, and team comfort notes.
+            </p>
           </div>
         </div>
       </header>
@@ -155,8 +182,8 @@
 
       <section class="stats-grid">
         <article class="stat-card spotlight">
-          <p>Chasing team win chance</p>
-          <h3 id="win-pct">--%</h3>
+          <p>Predicted winning team</p>
+          <h3 id="win-pct">Waiting</h3>
           <div class="meter"><div id="win-meter"></div></div>
         </article>
         <article class="stat-card">
@@ -250,14 +277,6 @@
           </div>
           <div id="team-profiles" class="team-profile-grid"></div>
         </article>
-      </section>
-
-      <section class="panel-card">
-        <div class="panel-heading">
-          <h3>Legacy IPL Batting Leaders</h3>
-          <span class="chip accent">Dataset era legends</span>
-        </div>
-        <div id="batters-board" class="batters-board"></div>
       </section>
     </div>
 

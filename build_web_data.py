@@ -173,21 +173,6 @@ def main() -> None:
     training_frame = build_training_frame()
     teams, cities = compute_summary_lists(training_frame)
 
-    player_stats = (
-        pd.read_csv("most_runs_average_strikerate.csv")[["batsman", "total_runs", "average", "strikerate"]]
-        .sort_values(["total_runs", "strikerate"], ascending=[False, False])
-        .head(20)
-        .rename(
-            columns={
-                "batsman": "name",
-                "total_runs": "runs",
-                "average": "average",
-                "strikerate": "strikeRate",
-            }
-        )
-        .to_dict(orient="records")
-    )
-
     team_profiles = (
         pd.read_csv("teamwise_home_and_away.csv")
         .assign(team=lambda df: df["team"].replace({"Royal Challengers Bangalore": "Royal Challengers Bengaluru"}))
@@ -204,7 +189,6 @@ def main() -> None:
         "tagline": "A red-and-black IPL chase dashboard with stadium intel, team matchup context, and live pressure visuals.",
         "teams": team_options,
         "cities": city_options,
-        "topBatters": player_stats,
         "teamProfiles": team_profiles,
         "venueDirectory": VENUE_DIRECTORY,
         "teamHomeCities": TEAM_HOME_CITIES,
